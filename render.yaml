@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: go-fiber-auth-dragon
+    env: go
+    plan: free
+    buildCommand: |
+      if [ ! -f go.mod ]; then
+        go mod init dragon-temple
+      fi
+      go mod tidy
+      go build -o dragon-temple .
+    startCommand: ./dragon-temple
